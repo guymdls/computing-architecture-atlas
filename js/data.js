@@ -1,13 +1,13 @@
 /* ==========================================================================
-   Isometric Computing Architecture Atlas — Authoritative Dataset (2026)
+   SiliconStack — Compute, Memory, NVMe & AI Systems Explorer (2026)
    Classic browser script (no ES module syntax) for zero-build HTTP & file://
    ========================================================================== */
 
 window.ATLAS_DATA = {
   meta: {
-    title: "Isometric Computing Architecture Atlas",
-    subtitle: "Flat-Shaded 3D Cutaway Guide to Desktop & Data Center Primitives — From Silicon Transistors & Interconnects to Firmware & OS Kernel",
-    edition: "2026 Systems Architecture Reference"
+    title: "SiliconStack",
+    subtitle: "Compute, Memory, NVMe & AI Systems Explorer",
+    edition: "29 interactive plates · L1–L5"
   },
 
   layers: [

@@ -3,321 +3,324 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Isometric Computing Architecture Atlas — Full-Stack Hardware &amp; Systems Cutaway</title>
-  <meta name="description" content="Museum-grade interactive computing architecture atlas combining labeled 3D hardware cutaways, animated SVG block diagrams, and step-by-step live isometric walkthroughs.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 29,9.5 29,22.5 16,30 3,22.5 3,9.5' fill='%230F172A'/%3E%3Cpolygon points='16,3.8 27.2,10.2 16,16.6 4.8,10.2' fill='%23E2E8F0'/%3E%3Cpolygon points='4.8,11.6 15.2,17.6 15.2,28.2 4.8,22.2' fill='%232563EB'/%3E%3Cpolygon points='27.2,11.6 16.8,17.6 16.8,28.2 27.2,22.2' fill='%230D9488'/%3E%3Cpolygon points='16,7.2 21.8,10.5 16,13.8 10.2,10.5' fill='%23D97706'/%3E%3C/svg%3E">
+  <title>SiliconStack — Compute, Memory, NVMe &amp; AI Systems Explorer</title>
+  <meta name="description" content="Interactive systems architecture publication pairing labeled hardware cutaway illustrations with animated block-diagram walkthroughs across racks, servers, interconnects, silicon, NVMe topologies, and AI workloads.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='6' fill='%230F172A'/%3E%3Crect x='6' y='6.5' width='20' height='3.4' rx='1.2' fill='%232563EB'/%3E%3Crect x='6' y='11.6' width='20' height='3.4' rx='1.2' fill='%23D97706'/%3E%3Crect x='6' y='16.7' width='20' height='3.4' rx='1.2' fill='%230D9488'/%3E%3Crect x='6' y='21.8' width='12.5' height='3.4' rx='1.2' fill='%23DC2626'/%3E%3Crect x='20' y='21.8' width='6' height='3.4' rx='1.2' fill='%237C3AED'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to architecture atlas</a>
+  <a class="skip-link" href="#main-workspace">Skip to SiliconStack workspace</a>
 
   <!-- =========================================================
-       STICKY TECHNICAL NAVIGATION HEADER
+       COMPACT STICKY TOP HEADER
        ========================================================= -->
   <header class="site-header" id="site-header">
     <div class="header-inner">
-      <a class="brand" href="#hero-explorer" aria-label="Isometric Computing Architecture Atlas Home">
-        <span class="brand-mark" aria-hidden="true">
-          <svg width="30" height="30" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <polygon points="16,1.5 29.5,9.2 29.5,22.8 16,30.5 2.5,22.8 2.5,9.2" fill="#0F172A"/>
-            <polygon points="16,3.2 27.8,9.9 16,16.6 4.2,9.9" fill="#F8FAFC"/>
-            <polygon points="4.2,11.1 15.2,17.4 15.2,28.6 4.2,22.3" fill="#2563EB"/>
-            <polygon points="27.8,11.1 16.8,17.4 16.8,28.6 27.8,22.3" fill="#0D9488"/>
-            <polygon points="16,6.4 22.4,10 16,13.6 9.6,10" fill="#D97706"/>
-            <polyline points="16,16.6 16,28.6" stroke="#0F172A" stroke-width="1.2"/>
-            <polyline points="16,6.4 16,13.6" stroke="#0F172A" stroke-width="0.9" opacity="0.5"/>
-          </svg>
-        </span>
-        <span class="brand-text">
-          <span class="brand-title">ISOMETRIC COMPUTING ARCHITECTURE ATLAS</span>
-          <span class="brand-edition" id="header-edition">L1 &rarr; L3 &middot; 17 MODULES</span>
-        </span>
-      </a>
+      <div class="header-left">
+        <a class="back-portfolio-link" id="back-portfolio-link" href="https://guymdls.github.io/" title="Back to Guy Medalsi">
+          <span class="back-arrow" aria-hidden="true">&larr;</span>
+          <span>Guy Medalsi</span>
+        </a>
 
-      <nav class="header-nav" aria-label="Architecture layer navigation" id="header-layer-nav">
-        <button type="button" class="nav-pill" data-nav-action="overview">Overview</button>
-        <button type="button" class="nav-pill" data-nav-action="audit">Audit</button>
-        <button type="button" class="nav-pill is-active" data-layer-nav="all">
-          All <span class="pill-count" id="nav-count-all">29</span>
-        </button>
-        <button type="button" class="nav-pill" data-layer-nav="high-level">
-          <span class="layer-dot" style="--dot-color:#2563EB" aria-hidden="true"></span>
-          L1 High-Level <span class="pill-count" id="nav-count-high-level">3</span>
-        </button>
-        <button type="button" class="nav-pill" data-layer-nav="lower-level">
-          <span class="layer-dot" style="--dot-color:#D97706" aria-hidden="true"></span>
-          L2 Lower-Level <span class="pill-count" id="nav-count-lower-level">6</span>
-        </button>
-        <button type="button" class="nav-pill" data-layer-nav="per-module">
-          <span class="layer-dot" style="--dot-color:#0D9488" aria-hidden="true"></span>
-          L3 Per-Module <span class="pill-count" id="nav-count-per-module">8</span>
-        </button>
-        <button type="button" class="nav-pill" data-layer-nav="nvme-topologies">
-          <span class="layer-dot" style="--dot-color:#DC2626" aria-hidden="true"></span>
-          L4 NVMe <span class="pill-count" id="nav-count-nvme-topologies">6</span>
-        </button>
-        <button type="button" class="nav-pill" data-layer-nav="ai-workloads">
-          <span class="layer-dot" style="--dot-color:#7C3AED" aria-hidden="true"></span>
-          L5 AI Workloads <span class="pill-count" id="nav-count-ai-workloads">6</span>
-        </button>
+        <span class="header-sep" aria-hidden="true"></span>
+
+        <a class="brand" id="brand-home-link" href="#main-workspace" aria-label="SiliconStack Home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="2" y="2" width="28" height="28" rx="6" fill="#0F172A"/>
+              <rect x="6" y="6.5" width="20" height="3.4" rx="1.2" fill="#3B82F6"/>
+              <rect x="6" y="11.6" width="20" height="3.4" rx="1.2" fill="#F59E0B"/>
+              <rect x="6" y="16.7" width="20" height="3.4" rx="1.2" fill="#14B8A6"/>
+              <rect x="6" y="21.8" width="12.5" height="3.4" rx="1.2" fill="#EF4444"/>
+              <rect x="20" y="21.8" width="6" height="3.4" rx="1.2" fill="#8B5CF6"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-title" id="brand-title">SiliconStack</span>
+            <span class="brand-subtitle" id="brand-subtitle">Compute, Memory, NVMe &amp; AI Systems Explorer</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="header-nav" id="header-layer-nav" aria-label="Architecture layer selector">
+        <!-- Populated dynamically from ATLAS_DATA.layers -->
       </nav>
 
-      <!-- Global Figure Mode Switcher: Recommended | 3D | Diagrams -->
-      <div class="global-mode-switch" role="group" aria-label="Global figure view mode">
-        <button type="button" class="mode-btn is-active" data-global-view="recommended" aria-pressed="true" title="Show each module's recommended primary figure (3D for hardware, Block Diagram for protocols &amp; concepts)">
-          <span>Recommended</span>
-        </button>
-        <button type="button" class="mode-btn" data-global-view="3d" aria-pressed="false" title="Show labeled 3D cutaway / physical view on all cards where available">
-          <span>3D</span>
-        </button>
-        <button type="button" class="mode-btn" data-global-view="diagram" aria-pressed="false" title="Show interactive Block Diagram walkthroughs on all cards">
-          <span>Diagrams</span>
+      <div class="header-right">
+        <div class="browse-mode-switch" role="group" aria-label="Browse mode">
+          <button type="button" class="mode-btn is-active" data-browse-mode="carousel" aria-pressed="true" title="Inspect one focused plate at a time with filmstrip navigation">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="3" width="12" height="7.5" rx="1.2" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="2" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+              <rect x="6.5" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+              <rect x="11" y="12.2" width="3" height="1.8" rx="0.5" fill="currentColor"/>
+            </svg>
+            <span>Carousel</span>
+          </button>
+          <button type="button" class="mode-btn" data-browse-mode="grid" aria-pressed="false" title="Browse compact summary cards in a visual grid">
+            <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <rect x="2" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="9" y="2.2" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="2" y="9" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+              <rect x="9" y="9" width="5" height="4.8" rx="1" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <span>Card Grid</span>
+          </button>
+        </div>
+
+        <button type="button" class="header-guide-btn" id="open-guide-btn" title="Open 29-plate Visual Representation Guide">
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="2.5" width="12" height="11" rx="1.4" stroke="currentColor" stroke-width="1.4"/>
+            <line x1="2" y1="6" x2="14" y2="6" stroke="currentColor" stroke-width="1.3"/>
+            <line x1="6" y1="6" x2="6" y2="13.5" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+          <span>Figure Guide</span>
         </button>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- =========================================================
-         SECTION 1: INTERACTIVE 5-LAYER FULL-STACK ISOMETRIC EXPLORER
-         ========================================================= -->
-    <section class="hero-section" id="hero-explorer" aria-labelledby="atlas-title">
-      <div class="container">
-        <div class="hero-masthead">
-          <div class="hero-masthead-copy">
-            <div class="eyebrow-row">
-              <span class="eyebrow-badge">TECHNICAL DRAFTING MONOGRAPH &middot; V2</span>
-              <span class="eyebrow-meta" id="hero-edition-meta">5-STRATUM CUTAWAY &middot; LABELED 3D HARDWARE &amp; BLOCK DIAGRAMS</span>
-            </div>
-            <h1 class="hero-title" id="atlas-title">Isometric Computing Architecture Atlas</h1>
-            <p class="hero-subtitle" id="atlas-subtitle">
-              An interactive architectural publication pairing labeled 3D hardware cutaways with animated block-diagram walkthroughs across racks, servers, interconnects, silicon internals, memory tiers, storage, security, and OS kernels.
-            </p>
+  <!-- =========================================================
+       COMPACT SINGLE-LINE FILTER BAR
+       ========================================================= -->
+  <section class="filter-bar" id="filter-bar" aria-label="Search and discipline filters">
+    <div class="container filter-bar-inner">
+      <div class="search-input-wrap">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
+          <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <input
+          type="search"
+          id="explorer-search"
+          class="search-input"
+          placeholder="Search CPU, GPU, HBM, HBF, CXL, SR-IOV, NVMe-oF, RAG, Vector DB, ONFI/OFNI..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search architecture plates, acronyms, fields, examples, and submodules"
+        >
+        <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query" hidden>&times;</button>
+        <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+      </div>
+
+      <div class="field-dropdown-wrap" id="field-dropdown-wrap">
+        <button type="button" class="field-dropdown-btn" id="field-filter-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="field-filter-popover">
+          <span class="field-btn-prefix">Field:</span>
+          <span class="field-btn-value" id="field-filter-label">All Fields (29)</span>
+          <span class="field-btn-caret" aria-hidden="true">&#9662;</span>
+        </button>
+        <div class="field-popover" id="field-filter-popover" role="listbox" aria-label="Filter by engineering discipline" hidden>
+          <div class="field-popover-head">
+            <span>ENGINEERING DISCIPLINE</span>
+            <span class="field-popover-hint">Select to filter plates</span>
           </div>
-          <div class="hero-layer-index" id="hero-layer-index" aria-label="Atlas layer structure summary">
-            <!-- Populated dynamically from ATLAS_DATA.layers -->
-          </div>
-        </div>
-
-        <div class="hero-blueprint-frame">
-          <div class="frame-chrome-bar">
-            <div class="frame-chrome-left">
-              <span class="plate-code">FIG. 00</span>
-              <span class="frame-title">FULL-STACK 5-LAYER ISOMETRIC 3D CUTAWAY EXPLORER</span>
-            </div>
-            <div class="frame-chrome-right">
-              <span class="live-indicator" id="hero-live-indicator">
-                <span class="live-dot" aria-hidden="true"></span>
-                <span id="hero-live-label">LIVE SIGNAL FLOW</span>
-              </span>
-              <span class="coord-readout" id="hero-coord-readout">ISO 30&deg; &middot; EXP 62% &middot; CUT 72% &middot; 1&times;</span>
-            </div>
-          </div>
-
-          <!-- Technical Floating Control Deck -->
-          <div class="hero-toolbar" role="region" aria-label="Isometric Explorer Controls">
-            <div class="toolbar-sliders-row">
-              <div class="slider-control">
-                <div class="slider-header">
-                  <label class="slider-label" for="hero-explode-slider">EXPLODED STACK</label>
-                  <span class="slider-value" id="hero-explode-value">62%</span>
-                </div>
-                <div class="slider-track-wrap">
-                  <span class="slider-bound">Assembled</span>
-                  <input type="range" id="hero-explode-slider" class="draft-slider" min="0" max="100" value="62" step="1" aria-label="Exploded stack separation">
-                  <span class="slider-bound">Exploded</span>
-                </div>
-              </div>
-
-              <div class="toolbar-divider" aria-hidden="true"></div>
-
-              <div class="slider-control">
-                <div class="slider-header">
-                  <label class="slider-label" for="hero-cutaway-slider">CUTAWAY DEPTH</label>
-                  <span class="slider-value" id="hero-cutaway-value">72%</span>
-                </div>
-                <div class="slider-track-wrap">
-                  <span class="slider-bound">Casing</span>
-                  <input type="range" id="hero-cutaway-slider" class="draft-slider" min="0" max="100" value="72" step="1" aria-label="Silicon cutaway peel depth">
-                  <span class="slider-bound">Silicon Core</span>
-                </div>
-              </div>
-
-              <div class="toolbar-divider" aria-hidden="true"></div>
-
-              <div class="hero-speed-group" role="group" aria-label="Explorer animation speed">
-                <span class="speed-group-label">SPEED</span>
-                <div class="speed-pills" id="hero-speed-pills">
-                  <button type="button" class="speed-btn" data-hero-speed="0.5" aria-pressed="false">0.5&times;</button>
-                  <button type="button" class="speed-btn is-active" data-hero-speed="1" aria-pressed="true">1&times;</button>
-                  <button type="button" class="speed-btn" data-hero-speed="1.5" aria-pressed="false">1.5&times;</button>
-                </div>
-              </div>
-
-              <div class="toolbar-actions">
-                <button type="button" class="tech-btn is-active" id="hero-animate-btn" aria-pressed="true" title="Pause or resume live signal animation">
-                  <span class="btn-icon" id="hero-animate-icon" aria-hidden="true">
-                    <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor">
-                      <rect x="3" y="2.5" width="3.5" height="11" rx="0.8"/>
-                      <rect x="9.5" y="2.5" width="3.5" height="11" rx="0.8"/>
-                    </svg>
-                  </span>
-                  <span id="hero-animate-text">Pause</span>
-                </button>
-                <button type="button" class="tech-btn" id="hero-reset-btn" title="Reset exploded stack, cutaway depth, speed, and signal path to defaults">
-                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <path d="M2.8 8A5.2 5.2 0 1 0 4.5 4.2L2.8 5.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    <path d="M2.8 2.5V5.8H6.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                  <span>Reset</span>
-                </button>
-              </div>
-            </div>
-
-            <div class="toolbar-paths-row">
-              <span class="paths-label">SIGNAL PATH</span>
-              <div class="signal-path-pills" id="signal-path-pills" role="tablist" aria-label="Hardware signal trace overlays">
-                <!-- Populated dynamically from ATLAS_DATA.signalPaths -->
-              </div>
-            </div>
-
-            <div class="signal-path-telemetry" id="signal-path-telemetry">
-              <!-- Populated dynamically for active signal path -->
-            </div>
-          </div>
-
-          <!-- Interactive Canvas Stage (Taller 660px Desktop) -->
-          <div class="hero-canvas-stage" id="hero-canvas-stage">
-            <span class="corner-tick tick-tl" aria-hidden="true"></span>
-            <span class="corner-tick tick-tr" aria-hidden="true"></span>
-            <span class="corner-tick tick-bl" aria-hidden="true"></span>
-            <span class="corner-tick tick-br" aria-hidden="true"></span>
-
-            <canvas id="hero-iso-canvas" aria-label="Interactive 5-Layer Isometric Computing Architecture Canvas"></canvas>
-
-            <!-- Hover HUD Tooltip Overlay -->
-            <div class="hero-hover-hud" id="hero-hover-hud" role="status" aria-live="polite" hidden>
-              <div class="hud-top">
-                <span class="hud-stratum" id="hud-stratum">L1 &middot; STRATUM</span>
-                <span class="hud-acronym" id="hud-acronym">CPU</span>
-              </div>
-              <div class="hud-title" id="hud-title">Component Name</div>
-              <p class="hud-summary" id="hud-summary">Architectural summary.</p>
-              <div class="hud-cta">
-                <span>Click to jump to module plate</span>
-                <span class="hud-arrow" aria-hidden="true">&rarr;</span>
-              </div>
-            </div>
-
-            <div class="hero-stage-hint" aria-hidden="true">
-              <span>Hover any block to inspect stratum &amp; function &middot; Click to jump to its detailed technical plate</span>
-            </div>
+          <div class="field-popover-list" id="field-filter-list">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
-    </section>
 
-    <!-- =========================================================
-         SECTION 2: SEARCH & ENGINEERING FIELD FILTER BAR
-         ========================================================= -->
-    <section class="filter-section" id="atlas-filters" aria-label="Search and filter computing architecture modules">
-      <div class="container">
-        <div class="filter-dock">
-          <div class="filter-search-row">
-            <div class="search-input-wrap">
-              <svg class="search-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <circle cx="7" cy="7" r="4.8" stroke="currentColor" stroke-width="1.5"/>
-                <path d="M10.7 10.7L14 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-              </svg>
-              <input
-                type="search"
-                id="atlas-search"
-                class="search-input"
-                placeholder="Search SR-IOV, NVMe-oF, RAG, Vector DB, Training, HBF, CXL, CPU, GPU, HBM, MMU, ONFI/OFNI, TCG, BMC..."
-                autocomplete="off"
-                spellcheck="false"
-                aria-label="Search architecture modules, acronyms, fields, examples, and submodules"
-              >
-              <button type="button" class="search-clear-btn" id="search-clear-btn" aria-label="Clear search query" hidden>&times;</button>
-              <kbd class="search-kbd" id="search-kbd" aria-hidden="true">/</kbd>
+      <div class="active-filter-chips" id="active-filter-chips" hidden></div>
+
+      <div class="filter-bar-right">
+        <span class="result-counter" id="result-counter">29 plates</span>
+        <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       MAIN EXPLORER WORKSPACE
+       ========================================================= -->
+  <main id="main-workspace" class="workspace-main">
+    <div class="container">
+
+      <!-- Empty Filter State -->
+      <div class="empty-state" id="empty-state" hidden>
+        <div class="empty-state-code" id="empty-state-code">0 MATCHING PLATES</div>
+        <h2>No architecture plates match your current filters</h2>
+        <p>Try searching for another hardware or systems topic (such as CPU, GPU, HBM, HBF, CXL, PCIe, SR-IOV, NVMe-oF, RAG, Vector DB, MMU, ONFI/OFNI, TCG, or BMC) or reset active filters.</p>
+        <button type="button" class="tech-btn is-active" id="empty-reset-btn">Reset All Filters</button>
+      </div>
+
+      <!-- =====================================================
+           MODE A: CAROUSEL WORKSPACE (DEFAULT)
+           ===================================================== -->
+      <section class="carousel-workspace" id="carousel-workspace" aria-label="Interactive plate carousel">
+        <!-- Horizontal Scrollable Filmstrip -->
+        <div class="filmstrip-bar" id="filmstrip-bar">
+          <button type="button" class="strip-scroll-btn" id="filmstrip-prev" aria-label="Scroll filmstrip left" title="Scroll plate strip left">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="filmstrip-track" id="filmstrip-track" role="tablist" aria-label="Select architecture plate">
+            <!-- Populated dynamically -->
+          </div>
+          <button type="button" class="strip-scroll-btn" id="filmstrip-next" aria-label="Scroll filmstrip right" title="Scroll plate strip right">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Focused Active Plate Stage -->
+        <article class="plate-stage" id="active-plate-stage" aria-live="polite">
+          <!-- Stage Header Strip -->
+          <header class="plate-stage-header">
+            <div class="plate-header-meta">
+              <div class="plate-badges-row" id="stage-badges"></div>
+              <h1 class="plate-title" id="stage-title">Loading Plate...</h1>
+              <p class="plate-subtitle" id="stage-subtitle"></p>
             </div>
 
-            <div class="filter-status-group">
-              <span class="result-counter" id="result-counter">Showing 17 of 17 modules</span>
-              <button type="button" class="reset-filters-btn" id="reset-filters-btn" hidden>
-                Reset Filters
+            <div class="plate-header-controls">
+              <div class="view-tabs" id="stage-view-tabs" role="tablist" aria-label="Active plate figure views">
+                <!-- Populated dynamically from ATLAS_VISUALS[id].views -->
+              </div>
+
+              <div class="plate-stepper" aria-label="Navigate plates">
+                <button type="button" class="stepper-btn" id="stage-prev-btn" title="Previous plate (Left Arrow)" aria-label="Previous plate">
+                  <span aria-hidden="true">&#9664;</span>
+                  <span class="stepper-text">Prev</span>
+                </button>
+                <span class="stepper-counter" id="stage-counter">01 / 29</span>
+                <button type="button" class="stepper-btn" id="stage-next-btn" title="Next plate (Right Arrow)" aria-label="Next plate">
+                  <span class="stepper-text">Next</span>
+                  <span aria-hidden="true">&#9654;</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Visual Canvas / Figure Shell -->
+          <div class="stage-figure-frame" id="stage-figure-frame">
+            <div class="stage-visual-toolbar" id="stage-visual-toolbar">
+              <div class="toolbar-left">
+                <span class="pane-tag" id="stage-view-tag">CUTAWAY ART</span>
+                <a class="essd-3d-cta" id="stage-essd-cta" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" hidden>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 1.8L13.8 5V11L8 14.2L2.2 11V5L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                    <path d="M2.2 5L8 8.2L13.8 5M8 8.2V14.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Explore Full 3D eSSD Model</span>
+                  <span class="cta-ext-arrow" aria-hidden="true">&#8599;</span>
+                </a>
+              </div>
+
+              <div class="toolbar-right">
+                <div class="labels-mode-control" id="stage-labels-control" role="group" aria-label="Cutaway overlay labels" hidden>
+                  <span class="control-micro-label">LABELS</span>
+                  <div class="segmented-mini">
+                    <button type="button" class="seg-mini-btn is-active" data-stage-label-mode="full" aria-pressed="true">On</button>
+                    <button type="button" class="seg-mini-btn" data-stage-label-mode="pins" aria-pressed="false">Numbers</button>
+                    <button type="button" class="seg-mini-btn" data-stage-label-mode="off" aria-pressed="false">Off</button>
+                  </div>
+                </div>
+
+                <button type="button" class="expand-btn" id="stage-expand-btn" title="Open distraction-free fullscreen inspector">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M9.5 2.5H13.5V6.5M6.5 13.5H2.5V9.5M13.5 2.5L9.2 6.8M2.5 13.5L6.8 9.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Expand Fullscreen</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Stage Body -->
+            <div class="stage-visual-body" id="stage-visual-body">
+              <div class="stage-pane stage-pane-3d" id="stage-pane-3d" hidden>
+                <div class="stage-art-host" id="stage-art-host">
+                  <img id="stage-art-img" src="" alt="" decoding="async">
+                  <div class="stage-placeholder" id="stage-art-fallback" hidden>
+                    <span class="placeholder-code">CUTAWAY ART UNAVAILABLE</span>
+                    <p class="placeholder-desc">Switch to Block Diagram view above to inspect the interactive architectural flow.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="stage-pane stage-pane-diagram" id="stage-pane-diagram" hidden>
+                <div class="stage-diagram-host" id="stage-diagram-host"></div>
+              </div>
+            </div>
+
+            <!-- Interactive Labeled Parts Chips (Cutaway Art view) -->
+            <div class="labeled-parts-strip" id="stage-parts-strip" hidden>
+              <div class="parts-strip-header">
+                <span class="parts-strip-label">LABELED PARTS</span>
+                <span class="parts-strip-hint">Hover a chip or numbered pin to highlight</span>
+              </div>
+              <div class="parts-chips-list" id="stage-parts-chips"></div>
+            </div>
+
+            <!-- Interactive Walkthrough Bar (Block Diagram view) -->
+            <div class="walkthrough-bar" id="stage-walkthrough-bar" hidden>
+              <div class="walkthrough-controls">
+                <div class="walkthrough-transport">
+                  <button type="button" class="wt-btn wt-prev" id="stage-wt-prev" aria-label="Previous walkthrough step">&#9664; Prev</button>
+                  <button type="button" class="wt-btn wt-play" id="stage-wt-play" aria-pressed="false">&#9654; Play walkthrough</button>
+                  <button type="button" class="wt-btn wt-next" id="stage-wt-next" aria-label="Next walkthrough step">Next &#9654;</button>
+                  <span class="wt-step-badge" id="stage-wt-step">Overview</span>
+                </div>
+                <div class="walkthrough-speed" role="group" aria-label="Walkthrough playback speed">
+                  <span class="speed-group-label">SPEED</span>
+                  <div class="speed-pills" id="stage-wt-speed-pills">
+                    <button type="button" class="speed-btn" data-stage-wt-speed="0.5" aria-pressed="false">0.5&times;</button>
+                    <button type="button" class="speed-btn is-active" data-stage-wt-speed="1" aria-pressed="true">1&times;</button>
+                    <button type="button" class="speed-btn" data-stage-wt-speed="1.5" aria-pressed="false">1.5&times;</button>
+                  </div>
+                </div>
+              </div>
+              <div class="walkthrough-caption" id="stage-wt-caption">
+                <strong class="wt-caption-title" id="stage-wt-title">Overview</strong>
+                <p class="wt-caption-text" id="stage-wt-text"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Compact Tabbed Datasheet Directly Below Figure -->
+          <div class="stage-datasheet" id="stage-datasheet">
+            <div class="ds-tab-bar" id="datasheet-tabs" role="tablist" aria-label="Plate technical datasheet sections">
+              <button type="button" class="ds-tab is-active" role="tab" aria-selected="true" aria-controls="ds-panel-overview" id="ds-tab-overview" data-ds-tab="overview">
+                Overview &amp; Example
+              </button>
+              <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-submodules" id="ds-tab-submodules" data-ds-tab="submodules">
+                Submodules &amp; Connections <span class="ds-tab-badge" id="ds-sub-count">0</span>
+              </button>
+              <button type="button" class="ds-tab" role="tab" aria-selected="false" aria-controls="ds-panel-rationale" id="ds-tab-rationale" data-ds-tab="rationale">
+                Why This Figure
               </button>
             </div>
-          </div>
 
-          <div class="filter-fields-row">
-            <span class="fields-filter-label">RELATED FIELDS</span>
-            <div class="field-filter-pills" id="field-filter-pills" role="group" aria-label="Filter by academic and engineering discipline">
-              <!-- Populated dynamically from ATLAS_DATA.fields -->
+            <div class="ds-panel" id="ds-panel-overview" role="tabpanel" aria-labelledby="ds-tab-overview">
+              <!-- Populated dynamically -->
+            </div>
+            <div class="ds-panel" id="ds-panel-submodules" role="tabpanel" aria-labelledby="ds-tab-submodules" hidden>
+              <!-- Populated dynamically -->
+            </div>
+            <div class="ds-panel" id="ds-panel-rationale" role="tabpanel" aria-labelledby="ds-tab-rationale" hidden>
+              <!-- Populated dynamically -->
             </div>
           </div>
-        </div>
-      </div>
-    </section>
+        </article>
+      </section>
 
-    <!-- =========================================================
-         SECTION 2.5: FIGURE AUDIT TABLE (ALL 17 MODULES)
-         ========================================================= -->
-    <section class="audit-section" id="figure-audit" aria-labelledby="figure-audit-heading">
-      <div class="container">
-        <div class="audit-panel">
-          <div class="audit-header">
-            <div class="audit-header-copy">
-              <div class="audit-eyebrow-row">
-                <span class="audit-eyebrow" id="audit-eyebrow">FIGURE AUDIT &middot; 29 PLATES</span>
-                <span class="audit-summary-stats" id="audit-summary-stats">10 Hardware (3D) &middot; 3 Hybrid (Diagram) &middot; 16 Concept (Diagram)</span>
-              </div>
-              <h2 class="audit-heading" id="figure-audit-heading">Visual Representation Audit</h2>
-              <p class="audit-intro">3D cutaways are reserved for physical hardware; protocols, software and abstract hierarchies are drawn as block diagrams.</p>
-            </div>
-            <button type="button" class="tech-btn audit-toggle-btn" id="audit-toggle-btn" aria-expanded="true" aria-controls="audit-table-wrap">
-              <span id="audit-toggle-label">Collapse Table</span>
-            </button>
-          </div>
-
-          <div class="audit-table-wrap" id="audit-table-wrap">
-            <table class="audit-table">
-              <thead>
-                <tr>
-                  <th scope="col" class="col-num">#</th>
-                  <th scope="col" class="col-module">Module</th>
-                  <th scope="col" class="col-kind">Kind</th>
-                  <th scope="col" class="col-primary">Primary View</th>
-                  <th scope="col" class="col-views">Available Views</th>
-                  <th scope="col" class="col-rationale">Rationale</th>
-                </tr>
-              </thead>
-              <tbody id="audit-table-body">
-                <!-- Populated dynamically from ATLAS_DATA + ATLAS_VISUALS -->
-              </tbody>
-            </table>
-          </div>
+      <!-- =====================================================
+           MODE B: COMPACT CARD GRID WORKSPACE
+           ===================================================== -->
+      <section class="grid-workspace" id="grid-workspace" aria-label="Compact plate card deck" hidden>
+        <div id="card-grid-container">
+          <!-- Populated dynamically -->
         </div>
-      </div>
-    </section>
-
-    <!-- =========================================================
-         SECTION 3: LAYERED ISOMETRIC TECHNICAL CUTAWAY GALLERY
-         ========================================================= -->
-    <section class="gallery-section" id="atlas-gallery-section" aria-label="Layered isometric technical cutaway modules">
-      <div class="container">
-        <div id="atlas-gallery" aria-live="polite">
-          <!-- Dynamically populated by js/app.js (L1 -> L2 -> L3) -->
-        </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <!-- =========================================================
-       SECTION 4: FULL-SCREEN DEEP-DIVE BLUEPRINT INSPECTOR MODAL
+       MODAL 1: FULLSCREEN BLUEPRINT INSPECTOR
        ========================================================= -->
   <div class="inspector-modal" id="inspector-modal" role="dialog" aria-modal="true" aria-labelledby="modal-entity-title" hidden>
     <div class="modal-backdrop" id="modal-backdrop"></div>
@@ -330,26 +333,16 @@
         </div>
 
         <div class="modal-header-controls">
-          <div class="modal-view-tabs" role="tablist" aria-label="Module figure views" id="modal-view-tabs">
-            <!-- Populated dynamically from ATLAS_VISUALS[id].views -->
+          <div class="view-tabs" role="tablist" aria-label="Fullscreen figure views" id="modal-view-tabs"></div>
+
+          <div class="plate-stepper" aria-label="Browse previous or next plate">
+            <button type="button" class="stepper-btn" id="modal-prev-btn" title="Previous plate (Left Arrow)" aria-label="Previous plate">&#9664;</button>
+            <span class="stepper-counter" id="modal-step-index">01 / 29</span>
+            <button type="button" class="stepper-btn" id="modal-next-btn" title="Next plate (Right Arrow)" aria-label="Next plate">&#9654;</button>
           </div>
 
-          <div class="modal-step-nav" aria-label="Browse previous or next module">
-            <button type="button" class="modal-icon-btn" id="modal-prev-btn" title="Previous module (Left Arrow)" aria-label="Previous module">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M10 3.5L5.5 8L10 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-            <span class="modal-step-index" id="modal-step-index">01 / 17</span>
-            <button type="button" class="modal-icon-btn" id="modal-next-btn" title="Next module (Right Arrow)" aria-label="Next module">
-              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M6 3.5L10.5 8L6 12.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
-          </div>
-
-          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close deep-dive inspector" title="Close (Esc)">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="Close fullscreen inspector" title="Close (Esc)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
             </svg>
             <span class="close-esc-label">ESC</span>
@@ -358,20 +351,22 @@
       </div>
 
       <div class="modal-body" id="modal-body">
-        <!-- Modal Figure Toolbar (Why this figure? + 3D Labels / Live 3D controls) -->
         <div class="modal-figure-shell" id="modal-figure-shell">
-          <div class="modal-figure-toolbar" id="modal-figure-toolbar">
-            <div class="modal-toolbar-left">
-              <span class="pane-tag" id="modal-view-tag">3D CUTAWAY</span>
-              <details class="why-disclosure modal-why-disclosure" id="modal-why-disclosure">
-                <summary class="why-summary">Why this figure?</summary>
-                <div class="why-popover" id="modal-why-text"></div>
-              </details>
+          <div class="stage-visual-toolbar" id="modal-figure-toolbar">
+            <div class="toolbar-left">
+              <span class="pane-tag" id="modal-view-tag">CUTAWAY ART</span>
+              <a class="essd-3d-cta" id="modal-essd-cta" href="https://guymdls.github.io/ssd-3d/" target="_blank" rel="noopener noreferrer" hidden>
+                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M8 1.8L13.8 5V11L8 14.2L2.2 11V5L8 1.8Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+                  <path d="M2.2 5L8 8.2L13.8 5M8 8.2V14.2" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                </svg>
+                <span>Explore Full 3D eSSD Model</span>
+                <span class="cta-ext-arrow" aria-hidden="true">&#8599;</span>
+              </a>
             </div>
 
-            <div class="modal-toolbar-right">
-              <!-- 3D Labels control -->
-              <div class="labels-mode-control" id="modal-labels-control" role="group" aria-label="3D overlay labels mode" hidden>
+            <div class="toolbar-right">
+              <div class="labels-mode-control" id="modal-labels-control" role="group" aria-label="Overlay labels mode" hidden>
                 <span class="control-micro-label">LABELS</span>
                 <div class="segmented-mini">
                   <button type="button" class="seg-mini-btn is-active" data-modal-label-mode="full" aria-pressed="true">On</button>
@@ -379,24 +374,15 @@
                   <button type="button" class="seg-mini-btn" data-modal-label-mode="off" aria-pressed="false">Off</button>
                 </div>
               </div>
-
-              <!-- Live 3D Cutaway + Labels controls -->
-              <div class="live3d-extra-controls" id="modal-live3d-controls" hidden>
-                <label class="control-micro-label" for="modal-cutaway-slider">CUTAWAY</label>
-                <input type="range" id="modal-cutaway-slider" class="draft-slider mini-slider" min="0" max="100" value="72" step="1" aria-label="Modal cutaway peel depth">
-                <span class="mini-slider-val" id="modal-cutaway-value">72%</span>
-                <button type="button" class="mini-toggle-btn is-active" id="modal-live-labels-btn" aria-pressed="true">Labels: On</button>
-              </div>
             </div>
           </div>
 
-          <!-- Big Responsive Modal Visual Stage -->
           <div class="modal-stage" id="modal-stage">
             <div class="modal-pane modal-pane-3d" id="modal-pane-3d" hidden>
               <div class="modal-art-host" id="modal-art-host">
                 <img id="modal-art-img" src="" alt="" decoding="async">
                 <div class="stage-placeholder" id="modal-art-fallback" hidden>
-                  <span>Static 3D cutaway image unavailable for this module.</span>
+                  <span>Cutaway illustration unavailable for this module.</span>
                 </div>
               </div>
             </div>
@@ -404,24 +390,16 @@
             <div class="modal-pane modal-pane-diagram" id="modal-pane-diagram" hidden>
               <div class="modal-diagram-host" id="modal-diagram-host"></div>
             </div>
-
-            <div class="modal-pane modal-pane-live3d" id="modal-pane-live3d" hidden>
-              <div class="modal-live3d-host" id="modal-live3d-host">
-                <canvas id="modal-iso-canvas" aria-label="Interactive live 3D cutaway view"></canvas>
-              </div>
-            </div>
           </div>
 
-          <!-- Labeled Parts Strip (3D view) -->
           <div class="labeled-parts-strip" id="modal-parts-strip" hidden>
             <div class="parts-strip-header">
               <span class="parts-strip-label">LABELED PARTS</span>
-              <span class="parts-strip-hint">Hover a part chip or numbered pin to highlight</span>
+              <span class="parts-strip-hint">Hover a chip or numbered pin to highlight</span>
             </div>
             <div class="parts-chips-list" id="modal-parts-chips"></div>
           </div>
 
-          <!-- Walkthrough Bar (Diagram & Live 3D views) -->
           <div class="walkthrough-bar" id="modal-walkthrough-bar" hidden>
             <div class="walkthrough-controls">
               <div class="walkthrough-transport">
@@ -446,7 +424,6 @@
           </div>
         </div>
 
-        <!-- Complete Technical Datasheet -->
         <div class="modal-datasheet" id="modal-datasheet">
           <!-- Populated dynamically when modal opens -->
         </div>
@@ -455,93 +432,89 @@
   </div>
 
   <!-- =========================================================
-       ARCHITECTURAL LEGEND & COLOPHON FOOTER
+       MODAL 2: FIGURE GUIDE (29-ROW VISUAL REPRESENTATION AUDIT)
+       ========================================================= -->
+  <div class="inspector-modal guide-modal" id="guide-modal" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title" hidden>
+    <div class="modal-backdrop" id="guide-backdrop"></div>
+    <div class="modal-sheet guide-sheet" id="guide-sheet" tabindex="-1">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="guide-eyebrow-row">
+            <span class="plate-pill" id="guide-eyebrow">FIGURE GUIDE &middot; 29 PLATES</span>
+            <span class="guide-summary-stats" id="guide-summary-stats">10 Hardware &middot; 9 Hybrid &middot; 10 Concept</span>
+          </div>
+          <h2 class="modal-title" id="guide-modal-title">Visual Representation Guide</h2>
+          <p class="modal-subtitle">Cutaway art is reserved for physical hardware; protocols, software stacks, NVMe topologies, and AI workloads lead with animated block diagrams. Click any row to jump to that plate.</p>
+        </div>
+
+        <div class="modal-header-controls">
+          <button type="button" class="modal-close-btn" id="guide-close-btn" aria-label="Close figure guide" title="Close (Esc)">
+            <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 3.5L12.5 12.5M12.5 3.5L3.5 12.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+            </svg>
+            <span class="close-esc-label">ESC</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-body guide-body">
+        <div class="audit-table-wrap">
+          <table class="audit-table">
+            <thead>
+              <tr>
+                <th scope="col" class="col-num">#</th>
+                <th scope="col" class="col-module">Module</th>
+                <th scope="col" class="col-kind">Kind</th>
+                <th scope="col" class="col-primary">Primary View</th>
+                <th scope="col" class="col-views">Available Views</th>
+                <th scope="col" class="col-rationale">Rationale</th>
+              </tr>
+            </thead>
+            <tbody id="guide-table-body">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       COMPACT TECHNICAL COLOPHON & LEGEND FOOTER
        ========================================================= -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-legend-panel">
-        <div class="footer-legend-header">
-          <span class="footer-eyebrow">ATLAS COLOR CODING CONVENTION</span>
-          <h2 class="footer-heading">Cross-Stratum Functional Subsystem Legend</h2>
-        </div>
-
-        <div class="legend-grid">
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#2563EB" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>Compute Silicon</strong>
-              <span>CPU cores, GPU SMs &amp; Tensor arrays, out-of-order pipelines, rack/node compute sleds</span>
-            </div>
-          </div>
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#0D9488" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>Volatile Memory &amp; HBM</strong>
-              <span>SRAM L1/L2/L3 caches, DDR5 DRAM channels, 3D-stacked HBM3E/HBM4, MMU &amp; TLB address translation</span>
-            </div>
-          </div>
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#D97706" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>Interconnects &amp; HBF</strong>
-              <span>PCIe 6.0, CXL 3.1 coherent memory pooling, NVLink/NVSwitch, Ultra Ethernet, High-Bandwidth Flash (HBF)</span>
-            </div>
-          </div>
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#E11D48" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>Persistent Storage</strong>
-              <span>NVMe Enterprise SSDs (eSSD), 3D TLC/QLC NAND dies, ONFI flash channels, FTL controllers</span>
-            </div>
-          </div>
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#7C3AED" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>Security &amp; Control Plane</strong>
-              <span>TCG / TPM 2.0 / SPDM hardware root of trust, BMC out-of-band management, OCP modular rack standards</span>
-            </div>
-          </div>
-          <div class="legend-item">
-            <span class="legend-swatch" style="--swatch:#059669" aria-hidden="true"></span>
-            <div class="legend-copy">
-              <strong>OS Kernel &amp; Systems Software</strong>
-              <span>Virtual memory manager, task scheduler, NVMe/CXL drivers, container/AI runtime orchestration</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="footer-standards-note">
-          <span class="standards-badge">TERMINOLOGY NOTE</span>
-          <p>
-            <strong>ONFI (Open NAND Flash Interface)</strong> &mdash; frequently searched or transposed as <strong>OFNI</strong> &mdash; defines the standardized high-speed electrical and command bus linking SSD controllers to 3D NAND flash dies (up to 3.6&ndash;4.8 GT/s per pin in ONFI 5.x). Both <code>ONFI</code> and <code>OFNI</code>, alongside emerging <strong>HBF (High-Bandwidth Flash)</strong>, <strong>CXL 3.1</strong>, <strong>TCG</strong>, <strong>OCP</strong>, and <strong>BMC</strong>, are indexed throughout this atlas.
-          </p>
+      <div class="footer-legend-strip" aria-label="Functional subsystem color legend">
+        <span class="footer-legend-title">SUBSYSTEM PALETTE</span>
+        <div class="legend-pills">
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#2563EB"></span>Compute</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#0D9488"></span>Memory &amp; HBM</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#D97706"></span>Interconnects &amp; HBF</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#DC2626"></span>NVMe &amp; Flash</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#7C3AED"></span>Security &amp; AI</span>
+          <span class="legend-chip"><span class="legend-dot" style="--swatch:#059669"></span>OS &amp; Systems SW</span>
         </div>
       </div>
 
       <div class="footer-colophon">
         <div class="colophon-left">
-          <span class="colophon-title">ISOMETRIC COMPUTING ARCHITECTURE ATLAS</span>
+          <span class="colophon-title">SiliconStack</span>
           <span class="colophon-sep" aria-hidden="true">&middot;</span>
-          <span class="colophon-meta">Swiss Architectural Cutaway &amp; Block Diagram Monograph (v2)</span>
+          <span class="colophon-meta">Compute, Memory, NVMe &amp; AI Systems Explorer &middot; 29 Interactive Plates (L1&ndash;L5)</span>
+          <span class="colophon-sep" aria-hidden="true">&middot;</span>
+          <span class="colophon-note">Indexes both <code>ONFI</code> &amp; <code>OFNI</code>, <code>HBF</code>, <code>CXL 3.1</code>, <code>NVMe-oF</code>, <code>SR-IOV</code>, <code>RAG</code>, and <code>BMC</code>.</span>
         </div>
-        <a class="back-to-top" href="#hero-explorer">
-          <span>Back to Overview Canvas</span>
-          <span aria-hidden="true">&uarr;</span>
+        <a class="footer-back-link" id="footer-portfolio-link" href="https://guymdls.github.io/">
+          &larr; Guy Medalsi
         </a>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Back-to-Top Button -->
-  <button type="button" class="floating-top-btn" id="floating-top-btn" aria-label="Scroll back to top" hidden>
-    <span aria-hidden="true">&uarr;</span>
-    <span>Top</span>
-  </button>
-
   <!-- Non-intrusive Status Toast -->
-  <div class="atlas-toast" id="atlas-toast" role="status" aria-live="polite" hidden></div>
+  <div class="ss-toast" id="ss-toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Exact Script Load Order per CONTRACTS.md + L4/L5 Extensions (HTTP + file:// compatible) -->
+  <!-- Classic Script Load Order (HTTP + file:// compatible · No Live 3D engine) -->
   <script src="js/data.js"></script>
   <script src="js/visual-audit.js"></script>
   <script src="js/data-extensions.js"></script>
@@ -554,7 +527,6 @@
   <script src="js/diagrams/diagrams-nvme.js"></script>
   <script src="js/diagrams/diagrams-ai.js"></script>
   <script src="js/diagram-engine.js"></script>
-  <script src="js/iso-engine.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
